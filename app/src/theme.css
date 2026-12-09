@@ -1,0 +1,91 @@
+.radix-themes {
+  --default-font-family: var(--shroud-font);
+  --heading-font-family: var(--default-font-family);
+  --font-size-1: .75rem;
+  --font-size-2: .875rem;
+  --line-height-1: 1rem;
+  --line-height-2: 1.25rem;
+  --ground: var(--shroud-ground);
+  --panel: var(--shroud-panel);
+  --raised: var(--shroud-raised);
+  --rule: var(--shroud-rule);
+  --rule-strong: var(--shroud-rule-strong);
+  --text: var(--shroud-text);
+  --muted: var(--shroud-muted-strong);
+  --long: var(--shroud-long);
+  --short: var(--shroud-short);
+  --liquidation: var(--shroud-liquidation);
+  --private: var(--shroud-private);
+  --radius: var(--shroud-radius);
+  --bar-height: 38px;
+  --color-background: var(--ground);
+  --color-panel-solid: var(--panel);
+  --color-panel-translucent: var(--panel);
+  --color-surface: var(--raised);
+  --focus-8: var(--shroud-focus);
+  color: var(--text);
+  font-size: var(--font-size-2);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: var(--line-height-2);
+  -webkit-font-smoothing: antialiased;
+}
+.muted { color: var(--muted); }
+.long { color: var(--long); }
+.short { color: var(--short); }
+.private { color: var(--private); }
+.liquidation { color: var(--liquidation); }
+.radix-themes :where(button, a, summary, [role='slider']) { -webkit-tap-highlight-color: transparent; }
+.radix-themes :is(button, a, input, summary, [role='slider'], [tabindex]:not([tabindex='-1'])):focus-visible,
+.wallet-adapter-modal :is(button, a):focus-visible {
+  outline: 2px solid var(--shroud-focus);
+  outline-offset: 2px;
+}
+.radix-themes :is(.rt-Button, .rt-IconButton):not(:disabled),
+.radix-themes :is(.rt-TabsTrigger, .rt-SegmentedControlItem, .rt-SelectTrigger, .rt-SwitchRoot):not([data-disabled]) { cursor: pointer; }
+.radix-themes :is(.rt-Button, .rt-SelectTrigger, .rt-TextFieldRoot, .rt-SegmentedControlRoot) { border-radius: var(--radius); }
+.radix-themes :is(.rt-Button, .rt-SelectTrigger, .rt-TextFieldRoot).rt-variant-surface {
+  border: 1px solid var(--rule-strong);
+  background: var(--raised);
+  background-image: none;
+  box-shadow: none;
+}
+.radix-themes :is(.rt-Button, .rt-SelectTrigger).rt-variant-surface:hover:where(:not(:disabled)) { border-color: var(--muted); }
+.radix-themes .rt-SegmentedControlRoot { background-image: none; }
+.radix-themes .rt-SegmentedControlIndicator::before { box-shadow: none; }
+.radix-themes .rt-Skeleton { animation: none; background: var(--raised); }
+.radix-themes .rt-TooltipContent { max-width: min(330px, calc(100vw - 24px)); font-size: 13px; }
+.radix-themes :is(.rt-PopoverContent, .rt-DropdownMenuContent, .rt-SelectContent) {
+  box-shadow: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radix-themes { --segmented-control-transition-duration: 0ms; }
+}
+
+[data-sonner-toaster] {
+  --normal-bg: var(--raised);
+  --normal-text: var(--text);
+  --normal-border: var(--rule);
+  font-family: var(--default-font-family);
+}
+/* Put toasts above portaled dialogs, outside the terminal theme's stacking context. */
+.toast-portal { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+/* Radix disables pointer events outside the mobile modal; keep only the actual toasts clickable. */
+[data-sonner-toaster] [data-sonner-toast] { pointer-events: auto; }
+.transaction-toast { width: 100%; padding: 12px; background: var(--raised); color: var(--text); border: 1px solid var(--rule-strong); border-radius: var(--radius); font-size: 14px; overflow-wrap: anywhere; }
+.transaction-toast[data-tone='long'] { border-color: var(--long); border-inline-start-width: 3px; }
+.transaction-toast[data-tone='short'] { border-color: var(--short); border-inline-start-width: 3px; }
+.transaction-toast-link { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.transaction-toast-link:hover { color: var(--private); }
+
+.wallet-adapter-modal { font-family: var(--shroud-font); }
+.wallet-adapter-modal-wrapper { background: var(--shroud-panel); border: 1px solid var(--shroud-rule-strong); border-radius: var(--shroud-radius); box-shadow: none; }
+.wallet-adapter-modal .wallet-adapter-button { font-family: inherit; }
+.wallet-adapter-modal-button-close,
+.wallet-adapter-modal .wallet-adapter-button:not([disabled]):hover { background: var(--shroud-raised); }
+.wallet-adapter-modal .wallet-adapter-button:not([disabled]):active { background: var(--shroud-rule); }
+.wallet-adapter-modal .wallet-adapter-button-trigger { background: var(--shroud-rule); color: var(--shroud-text); }
+.wallet-adapter-modal-overlay { background: color-mix(in srgb, var(--shroud-ground) 85%, transparent); }

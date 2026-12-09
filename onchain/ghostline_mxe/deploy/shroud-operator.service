@@ -1,0 +1,19 @@
+[Unit]
+Description=Shroud devnet operator (price relayer, keeper, bots, indexer API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=opc
+WorkingDirectory=/home/opc/shroud
+EnvironmentFile=/home/opc/shroud/operator.env
+ExecStart=/usr/bin/node --no-deprecation --max-old-space-size=384 /home/opc/shroud/operator.cjs
+Restart=always
+RestartSec=5
+# Keep logs bounded on a small VM; read them with: journalctl -u shroud-operator -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

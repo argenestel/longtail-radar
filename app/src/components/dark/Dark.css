@@ -1,0 +1,100 @@
+/* Hidden mode (Shroud Dark) inside the trade terminal: the order ticket, the Hidden tab, and their dialogs. */
+/* The mode switch reads as tabs (a choice of venue), so it does not compete with the Long / Short control below it. */
+.mode-switch-wrap { display: grid; gap: 5px; }
+.ticket .rt-SegmentedControlRoot.mode-switch {
+  --segmented-control-indicator-background-color: transparent;
+  width: 100%; height: 30px; flex: none;
+  background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0;
+}
+.ticket .mode-switch .rt-SegmentedControlIndicator::before {
+  inset: auto 0 -1px; height: 2px; border-radius: 0; background: var(--text); box-shadow: none;
+}
+.ticket .mode-switch .rt-SegmentedControlItem { font-size: 13px; }
+.ticket .mode-switch .rt-SegmentedControlItem:not(:first-child)::before { display: none; }
+.mode-switch :is(.rt-SegmentedControlItemLabelActive, .rt-SegmentedControlItemLabelInactive) { display: inline-flex; align-items: center; gap: 5px; }
+/* Hidden is the lead option: its label keeps the private tint even when Standard is selected. */
+.ticket .mode-switch .rt-SegmentedControlItem[value='hidden'][data-state='off'] { color: color-mix(in srgb, var(--private) 62%, var(--muted)); }
+.ticket .mode-switch .rt-SegmentedControlItem[data-state='on'][value='hidden'],
+.mode-switch .rt-SegmentedControlItem[value='hidden'][data-state='on'] { color: var(--private); }
+.ticket .mode-switch[data-mode='hidden'] .rt-SegmentedControlIndicator::before { background: var(--private); }
+.ticket .mode-switch[data-mode='hidden'] .rt-SegmentedControlItem[data-state='on'] { color: var(--private); }
+.mode-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+
+.hidden-ticket .ticket-heading .rt-Badge { gap: 4px; }
+.dark-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.dark-field .rt-SelectTrigger { min-width: 0; max-width: 68%; }
+.dark-triggers { gap: 6px; }
+.dark-triggers-title { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.dark-triggers[data-open] .dark-triggers-title { color: var(--private); }
+.dark-triggers-title label { color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; }
+.trigger-row { display: grid; gap: 4px; }
+.trigger-row + .trigger-row { padding-top: 4px; border-top: 1px solid var(--rule); }
+.trigger-outcome { min-height: 20px; font-variant-numeric: tabular-nums; }
+.trigger-outcome .rt-Button { height: 20px; padding: 0 4px; }
+.size-hint { font-variant-numeric: tabular-nums; }
+.ticket .unit-toggle { height: 24px; padding: 0 6px; margin-right: -4px; white-space: nowrap; }
+.hidden-ticket .rt-SwitchRoot { --switch-height: 16px; --switch-thumb-inset: 3px; }
+.hidden-ticket .rt-SwitchRoot::before { background: var(--raised); border: 1px solid var(--rule); box-shadow: none; }
+.hidden-ticket .rt-SwitchRoot[data-state='checked']::before { background: var(--private); border-color: transparent; }
+.hidden-ticket .rt-SwitchThumb { background: var(--muted); box-shadow: none; }
+.hidden-ticket .rt-SwitchThumb[data-state='checked'] { background: var(--ground); }
+.dark-gate { display: grid; justify-items: start; gap: 8px; padding: 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--ground); }
+.dark-gate p, .dark-gate h3 { margin: 0; }
+.dark-gate > :not(.rt-Button) svg { color: var(--private); }
+.dark-gate > .rt-Button { width: 100%; }
+.dark-pending { min-height: 24px; }
+.hidden-position { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--cyan-a6); border-radius: var(--radius); background: var(--cyan-a2); }
+.hidden-footer > .rt-Button { display: inline-flex; gap: 6px; }
+
+.dark-label { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; }
+.dark-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px 10px; margin: 0; }
+.hidden-position .dark-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hidden-position .dark-stats dt { font-size: 11px; }
+.dark-stats dt, .dark-public dt { font-size: 12px; color: var(--muted); }
+.dark-stats dd { margin: 1px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dark-stats dd[data-tone='long'] { color: var(--long); }
+.dark-stats dd[data-tone='short'] { color: var(--short); }
+.dark-warn { color: var(--amber-11); }
+.link-button { padding: 0; font: inherit; color: var(--private); background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.link-button:focus-visible { outline: 2px solid var(--focus-8); outline-offset: 1px; }
+
+.dark-funds { display: grid; gap: 10px; margin-top: 12px; }
+.dark-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.dark-chain { display: grid; gap: 10px; margin-top: 12px; }
+.dark-public { display: grid; gap: 6px; margin: 0; }
+.dark-public > div { display: flex; justify-content: space-between; gap: 12px; }
+.dark-public dd { margin: 0; font-size: 13px; text-align: right; }
+.dark-hidden { color: var(--private); font-family: var(--shroud-mono); }
+.dark-cipher { margin: 0; padding: 0; list-style: none; font-family: var(--shroud-mono); font-size: 11px; color: var(--muted); display: grid; gap: 2px; overflow-wrap: anywhere; }
+.hidden-positions .position-summary strong { display: inline-flex; align-items: center; gap: 5px; color: var(--private); }
+
+/* The order form spans the ticket's scroll area and pinned footer without adding a layout box. */
+.hidden-form { display: contents; }
+.hidden-footer #hidden-reason:empty { display: none; }
+
+/* 44 px touch targets on coarse pointers (inline links keep their line height). */
+@media (pointer: coarse) {
+  .hidden-ticket .rt-Button, .dark-dialog .rt-Button, .hidden-positions .rt-Button { min-height: 44px; }
+  .ticket .mode-switch { height: 44px; }
+}
+.m-positions .hidden-positions { border-top: 1px solid var(--rule); margin-top: 8px; }
+.m-positions[data-mode='hidden'] .hidden-positions { border-top: 0; margin-top: 0; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+/* The Trade link's mode tag in the top navigation. */
+.top-nav .nav-hidden {
+  display: inline-flex; align-items: center; gap: 3px; height: 16px; padding: 0 5px; margin-left: -2px;
+  border-radius: 999px; background: var(--cyan-a3); color: var(--private); font-size: 10px; font-weight: 600; letter-spacing: .01em;
+}
+
+/* The Hidden tab leads the bottom panel: lock icon, private tint when selected. */
+.tab-strip .tab-hidden :is(.rt-BaseTabListTriggerInner, .rt-BaseTabListTriggerInnerHidden) { display: inline-flex; align-items: center; gap: 4px; }
+.tab-strip .rt-TabsTrigger.tab-hidden[data-state='active'] { color: var(--private); }
+
+/* The hidden path for a new trader: compact numbered steps, the current one with its detail. */
+.hidden-setup ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hidden-setup li { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; column-gap: 8px; min-height: 22px; font-size: 12px; color: var(--muted); }
+.hidden-setup li[data-done] { color: var(--text); }
+.hidden-setup li[aria-current='step'] { color: var(--text); font-weight: 600; }
+.hidden-setup-icon { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--rule); border-radius: 50%; font-size: 10px; font-variant-numeric: tabular-nums; }
+.hidden-setup li[data-done] .hidden-setup-icon { color: var(--long); border-color: transparent; background: var(--raised); }
+.hidden-setup li[aria-current='step'] .hidden-setup-icon { color: var(--private); border-color: var(--private); }
+.hidden-setup-detail { grid-column: 2; color: var(--muted); font-weight: 400; line-height: 1.35; padding-bottom: 2px; }

@@ -1,0 +1,13 @@
+{
+  "note": "Devnet venue markets. `symbol` is the on-chain 8-byte market symbol (market PDA seed); `phoenix` is the Phoenix perps market whose mark the devnet relayer posts (perp-api.phoenix.trade) and whose mark candles fill chart history from before the first on-chain mark. Read by app/src/markets.ts and onchain/ghostline_mxe/scripts.",
+  "markets": [
+    {"symbol": "SOL-PERP", "ticker": "SOL", "name": "Solana", "kind": "crypto", "phoenix": "SOL", "halfSpreadBps": 5, "priceDecimals": 2, "sizeDecimals": 1, "defaultSize": "10"},
+    {"symbol": "BTC", "ticker": "BTC", "name": "Bitcoin", "kind": "crypto", "phoenix": "BTC", "halfSpreadBps": 5, "priceDecimals": 0, "sizeDecimals": 3, "defaultSize": "0.05"},
+    {"symbol": "ETH", "ticker": "ETH", "name": "Ethereum", "kind": "crypto", "phoenix": "ETH", "halfSpreadBps": 5, "priceDecimals": 2, "sizeDecimals": 3, "defaultSize": "1"},
+    {"symbol": "NVDA", "ticker": "NVDA", "name": "NVIDIA", "kind": "stock", "phoenix": "NVDA", "halfSpreadBps": 10, "priceDecimals": 2, "sizeDecimals": 2, "defaultSize": "20"},
+    {"symbol": "TSLA", "ticker": "TSLA", "name": "Tesla", "kind": "stock", "phoenix": "TSLA", "halfSpreadBps": 10, "priceDecimals": 2, "sizeDecimals": 2, "defaultSize": "10"},
+    {"symbol": "SPY", "ticker": "SPY", "name": "S&P 500 ETF", "kind": "etf", "phoenix": "SPY", "halfSpreadBps": 5, "priceDecimals": 2, "sizeDecimals": 2, "defaultSize": "5"},
+    {"symbol": "GOLD", "ticker": "GOLD", "name": "Gold", "kind": "commodity", "phoenix": "GOLD", "halfSpreadBps": 5, "priceDecimals": 2, "sizeDecimals": 3, "defaultSize": "1"},
+    {"symbol": "EURUSD", "ticker": "EURUSD", "name": "Euro / US Dollar", "kind": "fx", "phoenix": "EURUSD", "halfSpreadBps": 2, "priceDecimals": 5, "sizeDecimals": 0, "defaultSize": "5000"}
+  ]
+}

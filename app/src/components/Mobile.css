@@ -1,0 +1,291 @@
+/* Phone terminal (< 820 px): fixed header, one scrolling view, Long/Short bar and tab bar. Desktop never renders it. */
+.m-app { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--ground); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.m-header {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  height: 54px;
+  padding: 0 8px 0 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+.m-logo { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--text); text-decoration: none; }
+.m-market { min-width: 0; }
+.m-market .market-picker-trigger { min-height: 44px; max-width: 100%; padding: 0 6px; gap: 4px; }
+.m-market .market-icon, .m-market .instrument-title .label { display: none; }
+.m-market .instrument-title { min-width: 0; }
+.m-market .instrument-title :is(h1, .instrument-name) { font-size: 16px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-mark { display: grid; justify-items: end; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.m-mark strong { font-size: 15px; font-weight: 650; }
+.m-mark span { font-size: 11px; }
+.m-wallet { display: flex; align-items: center; gap: 4px; }
+.m-wallet .rt-Button { min-height: 40px; padding-inline: 10px; }
+.m-wallet .wallet-icon { width: 16px; height: 16px; }
+
+.m-view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+.m-view:focus { outline: none; }
+
+/* Chart: the chart fills most of the screen, with the market stats under it. */
+.m-view[data-tab='chart'] > section:first-child { flex: none; height: clamp(300px, 60dvh, 560px); display: flex; flex-direction: column; }
+.m-view .chart-frame { flex: 1; height: auto; min-height: 0; }
+.m-view .market-bar { display: block; padding: 10px 12px 14px; border-top: 1px solid var(--rule); }
+.m-view .market-bar :is(.instrument, .market-mark) { display: none; }
+.m-view .market-stats { border-top: 0; padding-top: 0; }
+.m-view .market-stats > div { min-height: 28px; }
+
+/* Trade: the ticket fills the view; its fields scroll and the submit row stays at the bottom. */
+.m-view[data-tab='trade'] { overflow: hidden; }
+/* Account setup (a setup panel, not the order form) scrolls: the view as a page, and the panel's own content. */
+.m-view[data-tab='trade']:not(:has(.ticket-form)) { overflow-y: auto; }
+/* On a phone the setup list (once a wallet is connected) shows only the current step, and the order summary waits for a
+   size. */
+.m-layout .hidden-setup:has([aria-current='step']) li:not([aria-current='step']) { display: none; }
+.m-layout .hidden-footer .order-summary[data-empty] { display: none; }
+.m-view[data-tab='trade'] > .ticket, .m-sheet .ticket { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 0; }
+.m-layout .ticket-form { height: 100%; flex: 1; min-height: 0; }
+.m-layout .ticket-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.m-layout .submit-wrap { padding-bottom: 12px; }
+/* After the generic ticket rules above, which would otherwise clamp the hidden ticket to the view's height. */
+/* The hidden ticket scrolls as one page rather than in a short pane above its footer: the setup steps, presets and
+   options come into view with a normal scroll, and the submit row sticks to the bottom of the view. */
+/* scroll-padding: a focused field scrolls clear of the sticky submit row. */
+.m-view[data-tab='trade']:has(> .hidden-ticket) { overflow-y: auto; scroll-padding-bottom: 240px; }
+.m-view[data-tab='trade'] > .hidden-ticket { flex: 1 0 auto; min-height: 100%; }
+.m-layout .m-view[data-tab='trade'] > .hidden-ticket .ticket-form { flex: 1 0 auto; height: auto; min-height: 100%; }
+.m-layout .m-view[data-tab='trade'] > .hidden-ticket .ticket-content { flex: 1 0 auto; overflow: visible; }
+.m-view[data-tab='trade'] > .hidden-ticket .submit-wrap { position: sticky; bottom: 0; background: var(--panel); border-top: 1px solid var(--rule-strong); }
+
+.m-positions { display: grid; align-content: start; }
+.m-positions > .details { border-top: 1px solid var(--rule); }
+
+/* More */
+.m-more { display: grid; padding: 4px 0; }
+.m-more a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 16px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.m-more a > svg:first-child { color: var(--muted); }
+.m-more a > span { display: grid; gap: 1px; }
+.m-more a > svg:last-child { color: var(--muted); }
+.m-more a:active { background: var(--raised); }
+.m-back {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 12px 0 4px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+.m-back a { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 8px; color: var(--muted); text-decoration: none; }
+.m-back strong { justify-self: center; font-size: 15px; }
+.m-back::after { content: ''; width: 64px; }
+.m-page { padding: 16px 12px 24px; }
+.m-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.m-panel > * { flex: 1; }
+.m-panel-trades .trades { height: auto; min-height: 60dvh; }
+
+/* Long / Short bar */
+.m-tradebar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+}
+.m-tradebar button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.m-tradebar button span { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; opacity: .85; }
+/* Hidden mode: a "Hidden" tag in place of the arrow, in the private tint. */
+.m-hidden-tag {
+  display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px; border-radius: 9px;
+  background: var(--cyan-a4); color: var(--private); font-size: 11px; font-style: normal; font-weight: 600; letter-spacing: .01em;
+}
+.m-long { color: var(--long); background: color-mix(in srgb, var(--long) 16%, var(--panel)); border-color: color-mix(in srgb, var(--long) 30%, transparent); }
+.m-short { color: var(--short); background: color-mix(in srgb, var(--short) 16%, var(--panel)); border-color: color-mix(in srgb, var(--short) 30%, transparent); }
+.m-tradebar button:active { filter: brightness(1.2); }
+
+/* Tab bar */
+.m-tabbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+}
+.m-tabbar a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 54px;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: none;
+}
+.m-tabbar a[aria-current] { color: var(--text); }
+.m-tabbar a[aria-current]::before { content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; background: currentColor; }
+.m-count {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 7px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--ground);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* Ticket bottom sheet */
+.m-sheet.rt-DialogContent {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: min(90dvh, 780px);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: var(--panel);
+  animation: m-sheet-in 180ms ease-out;
+  transition: transform 160ms ease-out;
+}
+.m-sheet-handle { flex: none; display: grid; place-items: center; height: 36px; touch-action: none; cursor: grab; }
+.m-sheet-close { position: absolute; top: 2px; right: 6px; z-index: 1; }
+.m-sheet .ticket-heading { padding-right: 52px; }
+.m-sheet .submit-wrap { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.m-sheet-handle > span { width: 40px; height: 4px; border-radius: 2px; background: var(--gray-7); }
+@keyframes m-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .m-sheet.rt-DialogContent { animation: none; transition: none; } }
+
+/* Market picker as a full-screen sheet */
+.market-sheet.rt-DialogContent {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  animation: none;
+}
+.market-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--rule); }
+.market-sheet .market-picker-search { margin: 10px 12px 4px; }
+.market-kinds { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+.market-kinds button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+}
+.market-kinds button[aria-pressed='true'] { color: var(--text); background: var(--raised); border-color: var(--rule-strong); }
+.market-sheet .market-picker-head { display: none; }
+.market-sheet .market-picker-list { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
+.market-sheet .market-picker-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name mark' 'name change';
+  min-height: 56px;
+  padding: 6px 16px;
+  row-gap: 0;
+}
+.market-sheet .market-picker-row > :nth-child(1) { grid-area: name; }
+.market-sheet .market-picker-row > :nth-child(2) { grid-area: mark; justify-self: end; font-weight: 600; }
+.market-sheet .market-picker-row > :nth-child(3) { grid-area: change; justify-self: end; font-size: 12px; }
+.market-sheet .market-picker-row > :nth-child(n+4) { display: none; }
+.market-sheet .market-picker-name { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 1px; align-items: center; }
+.market-sheet .market-picker-name > .asset-icon { grid-row: span 2; width: 28px; height: 28px; }
+.market-sheet .market-picker-group { padding-inline: 16px; }
+
+/* Touch targets: at least 44 px for every control in the phone terminal. */
+.m-layout :is(.rt-Button, .rt-SelectTrigger):not(.m-keep) { min-height: 44px; }
+.m-layout .rt-SegmentedControlRoot { height: 44px; }
+.m-layout .rt-SegmentedControlRoot .rt-SegmentedControlItem { height: auto; }
+.m-layout .ticket .stop-type { height: 44px; }
+.m-layout .presets .rt-Button { height: 44px; }
+.m-layout .ticket .rt-SelectTrigger { --select-trigger-height: 44px; }
+.m-layout .rt-SliderRoot { min-height: 44px; --slider-thumb-size: 18px; }
+/* border-box: the ghost icon button is content-box with 4 px padding, which made the hit area 52 px, not 44. */
+.m-layout .help-button { box-sizing: border-box; min-width: 44px; min-height: 44px; margin: -14px -12px; }
+/* A help button's 44 px hit area overhangs its line by 14 px each way: rows that carry one (the ticket's option rows,
+   the order summary's label lines) are made tall enough to hold it, so neighbouring hit areas never overlap. */
+.m-layout .ticket-options > :is(div, label) { min-height: 44px; align-content: center; }
+.m-layout .ticket-options { gap: 0; }
+.m-layout .ticket-exits > .rt-Flex:first-child { min-height: 44px; margin-block: -4px; }
+.m-layout .submit-wrap .order-summary { row-gap: 2px; }
+.m-layout .submit-wrap .order-summary dt { min-height: 30px; }
+.m-layout .submit-wrap .order-summary .help-button { margin-block: -7px; }
+.m-layout .m-view .rt-TabsTrigger { min-height: 44px; }
+.m-layout .rt-SwitchRoot { position: relative; }
+.m-layout .rt-SwitchRoot::after { content: ''; position: absolute; inset: -14px -10px; }
+.m-layout .rt-CheckboxRoot { position: relative; }
+.m-layout .rt-CheckboxRoot::after { content: ''; position: absolute; inset: -14px; }
+.m-layout .rt-TextFieldRoot { --text-field-height: 44px; }
+.m-layout .ticket-heading [aria-label='Keyboard shortcuts'] { display: none; }
+.m-layout .position-actions .rt-Button { min-width: 44px; }
+.m-layout .chart-ohlcv { right: 74px; }
+.m-view .market-picker-trigger { min-height: 44px; }
+.m-layout .rt-IconButton:not(.help-button) { min-width: 44px; min-height: 44px; }
+
+/* The tape's hidden-orders chip is small; give it a finger-sized hit area without growing the header row. */
+.m-layout .tape-toggle { position: relative; }
+.m-layout .tape-toggle::after { content: ''; position: absolute; inset: -12px -8px; }
+/* Hidden mode tag on the Trade tab (the ticket opens in hidden mode): beside the icon's top-right corner, clear of it. */
+.m-mode {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 14px);
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--cyan-a4);
+  color: var(--private);
+}

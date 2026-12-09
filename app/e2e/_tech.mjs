@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core'
+const b = await chromium.launch({ executablePath: '/usr/bin/chromium' })
+const ctx = await b.newContext({ viewport: { width: 1600, height: 900 }, recordVideo: { dir: '/tmp/claude-1000/-home-arg-projects-solhack/1738b8c3-410b-4a2e-a0c8-050ba15839c0/scratchpad/tech3', size: { width: 1600, height: 900 } } })
+const p = await ctx.newPage()
+const t0 = Date.now()
+await p.goto('file:///home/arg/projects/solhack/submission/tech/tech.html')
+await p.waitForFunction(() => window.__started, null, { timeout: 30000, polling: 20 })
+console.log('started', (Date.now() - t0) / 1000)
+await p.waitForFunction(() => window.__done, null, { timeout: 600000, polling: 500 })
+await p.waitForTimeout(500)
+const v = p.video(); await ctx.close(); await b.close(); console.log(await v.path())

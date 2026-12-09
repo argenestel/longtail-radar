@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  background: var(--shroud-ground);
+  /* Dark (default): graphite, soft cards. */
+  --shroud-ground: #0e0f11;
+  --shroud-panel: #16171a;
+  --shroud-raised: #1f2024;
+  --shroud-rule: #27292e;
+  --shroud-rule-strong: #3b3e44;
+  --shroud-text: #ecebe7;
+  --shroud-muted: #8f9196;
+  --shroud-muted-strong: #a7a9ad;
+  --shroud-private: #93b4ff;
+  --shroud-long: #4fcf93;
+  --shroud-short: #f27f88;
+  --shroud-liquidation: #d1d4d7;
+  --shroud-focus: #ced2d6;
+  --shroud-chart-grid: #202227;
+  --shroud-chart-grid-v: #1a1b1f;
+  --shroud-chart-ref: #77808a;
+  --shroud-shadow: 0 1px 0 rgb(255 255 255 / .03) inset, 0 8px 24px rgb(0 0 0 / .25);
+  --shroud-scroll-shade: rgb(0 0 0 / .75);
+  --shroud-radius: 6px;
+  --shroud-card-radius: 14px;
+  --shroud-font: 'Instrument Sans Variable', system-ui, sans-serif;
+  --shroud-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --shroud-tracking: -.04em;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* Light: warm paper ground, white cards, ink text. */
+  --shroud-ground: #f1f0eb;
+  --shroud-panel: #ffffff;
+  --shroud-raised: #f6f5f1;
+  --shroud-rule: #e7e5df;
+  --shroud-rule-strong: #d4d2cb;
+  --shroud-text: #1d1d1b;
+  --shroud-muted: #6e6d67;
+  --shroud-muted-strong: #55544f;
+  --shroud-private: #2c5fa8;
+  --shroud-long: #138a5a;
+  --shroud-short: #cc3d4f;
+  --shroud-liquidation: #6b6f75;
+  --shroud-focus: #1d1d1b;
+  --shroud-chart-grid: #ecebe6;
+  --shroud-chart-grid-v: #f2f1ed;
+  --shroud-scroll-shade: rgb(30 30 20 / .12);
+  --shroud-chart-ref: #9a9a93;
+  --shroud-shadow: 0 1px 2px rgb(30 30 20 / .05), 0 6px 20px rgb(30 30 20 / .04);
+}
+body { margin: 0; }
+.shroud-logo { display: inline-flex; align-items: center; gap: 8px; line-height: 1; font-weight: 600; letter-spacing: -.025em; }
+.shroud-logo svg { flex: none; }

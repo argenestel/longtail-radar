@@ -1,0 +1,229 @@
+{
+  "note": "Shroud devnet trading bots. Activity is automated and labelled in the app.",
+  "bots": [
+    {
+      "owner": "8hUe8aqAToouYtDW6Z54VNDAJFnFzWGFxWZP7pyMVFSA",
+      "trader": "5iYnSXsK9u9x2YCUkMAzUy2aL5cqWG9dME8n9BA6RtyR",
+      "name": "Momentum 1",
+      "strategy": "momentum",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "8hUe8aqAToouYtDW6Z54VNDAJFnFzWGFxWZP7pyMVFSA",
+      "trader": "5NYebBo12KjRTDTkEPb3K89wwjwVcQ6EJkrriW1NkpNo",
+      "name": "Momentum 1",
+      "strategy": "momentum",
+      "market": "BTC"
+    },
+    {
+      "owner": "CZ6yeFbCS32HUkNT3ie8Xyc97hVgyKJdiZGj4aMnV5Bc",
+      "trader": "AgkK9SUfBzpQ8mV2NdqsQbTuohJUWPP29qpisFpPy4Rz",
+      "name": "Contrarian 1",
+      "strategy": "contrarian",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "CZ6yeFbCS32HUkNT3ie8Xyc97hVgyKJdiZGj4aMnV5Bc",
+      "trader": "C7fy1u4LJLGEemRE9VoQHRyUzeCgNVC7gsb66b1nd7yS",
+      "name": "Contrarian 1",
+      "strategy": "contrarian",
+      "market": "ETH"
+    },
+    {
+      "owner": "CprLHc2HWpFtbYiMhDWRwypgxT3Gp7u7kQHStvkm8HnP",
+      "trader": "Hn3SDVgFCB4Jw9KNQPZYGEYrKAcPNWqG78cWpsuRcK1w",
+      "name": "Scalper 1",
+      "strategy": "scalper",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "CprLHc2HWpFtbYiMhDWRwypgxT3Gp7u7kQHStvkm8HnP",
+      "trader": "ChnZ9wpbJWJKtjnJMZyXn1cqKP2322b9d8myDGQfJGGb",
+      "name": "Scalper 1",
+      "strategy": "scalper",
+      "market": "NVDA"
+    },
+    {
+      "owner": "Gg27ZM3zyEuxUKNTCUqsc9P7jTftyobnrVMofeaiu3vN",
+      "trader": "Fjoq51UnqJFFcTNqTebkAooczTgTXdProyRbkbLup4aK",
+      "name": "Swing 1",
+      "strategy": "swing",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "Gg27ZM3zyEuxUKNTCUqsc9P7jTftyobnrVMofeaiu3vN",
+      "trader": "8WiPqoC6SCWHuxDMgQzazAVStVmnHSueBtbNQFmVqJDr",
+      "name": "Swing 1",
+      "strategy": "swing",
+      "market": "TSLA"
+    },
+    {
+      "owner": "ANBTFKSjb586ynF1hDWeFr4qrk5fkVeU26YxByCG9scs",
+      "trader": "EKmivF4zQFXcFo8EQuBF9gZwcJSEpBaSuWcRVEKkDYmr",
+      "name": "Momentum 2",
+      "strategy": "momentum",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "ANBTFKSjb586ynF1hDWeFr4qrk5fkVeU26YxByCG9scs",
+      "trader": "Hm2M8pqUd18tuMnnkaLhqbJNuAAjvqCZ9fVBBH8kRjm6",
+      "name": "Momentum 2",
+      "strategy": "momentum",
+      "market": "SPY"
+    },
+    {
+      "owner": "6L7jtUjsXBSezzuF98f2PdP9fAX8Zss216u9ctvQXaCT",
+      "trader": "HcBbhY8B1CtHJmf3m7T5x7tzAKqu1X5H9NJVgbsSHfd4",
+      "name": "Contrarian 2",
+      "strategy": "contrarian",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "6L7jtUjsXBSezzuF98f2PdP9fAX8Zss216u9ctvQXaCT",
+      "trader": "piMqGaCyZjNAEX7oPTZhoozHSJAWLj4FzzZntD3Y8ZB",
+      "name": "Contrarian 2",
+      "strategy": "contrarian",
+      "market": "GOLD"
+    },
+    {
+      "owner": "2fZvMoc4vCoJEd1wqpTjmyPGpfS1ZvPpGzzW8c8Pqbop",
+      "trader": "9HjPJ5h96wc6MPH7RsjjtsSYZvmCPLZ9XPdDXX4RoYHw",
+      "name": "Scalper 2",
+      "strategy": "scalper",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "2fZvMoc4vCoJEd1wqpTjmyPGpfS1ZvPpGzzW8c8Pqbop",
+      "trader": "EXeCgW7mcgJkUTWH6R2drRwcqjBsrC5mVgQFKyGRCgdq",
+      "name": "Scalper 2",
+      "strategy": "scalper",
+      "market": "EURUSD"
+    },
+    {
+      "owner": "Hrm8QmPmyw2ZBkQctsfwcs2SAUAdU7viCynAUV6YxpB6",
+      "trader": "CJEJEGMVgKHmHFXdA69JsEQiJVRn6xBr4JUcWLLqFQD",
+      "name": "Swing 2",
+      "strategy": "swing",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "Hrm8QmPmyw2ZBkQctsfwcs2SAUAdU7viCynAUV6YxpB6",
+      "trader": "FzAep4AZwpPQwQFiyxoewr2ycySnR4KpLRnrRfgBkmLy",
+      "name": "Swing 2",
+      "strategy": "swing",
+      "market": "BTC"
+    },
+    {
+      "owner": "JDHjdRXTGdVwn3ZinVKi1ode5rrZcruwZrxaK2uVxQZK",
+      "trader": "14jTLZRzSrehhCTVELPxqb7o4DUxCvy35i9XzUTyUGdF",
+      "name": "Maker 1",
+      "strategy": "maker",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "JDHjdRXTGdVwn3ZinVKi1ode5rrZcruwZrxaK2uVxQZK",
+      "trader": "4AhxxDPpjYARh2y24B2p85UTN7SrWktqf3tYdsHYucGD",
+      "name": "Maker 1",
+      "strategy": "maker",
+      "market": "ETH"
+    },
+    {
+      "owner": "51VBiEEvkUmMQ7zQqwyEHnikVWM4x4SgjSKJ9NoyNsFh",
+      "trader": "6oCZJvw4rAM8CceBPQiAQaH3nWSXizNmaSL4b9mCtY5Z",
+      "name": "Maker 2",
+      "strategy": "maker",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "51VBiEEvkUmMQ7zQqwyEHnikVWM4x4SgjSKJ9NoyNsFh",
+      "trader": "J7zw22w9GWLc4dEcgMdc4rvBGUzYBVdzcqw7BBwemsVg",
+      "name": "Maker 2",
+      "strategy": "maker",
+      "market": "NVDA"
+    },
+    {
+      "owner": "CcWHTxqR6LRhRqdKNQmtYwy7wEaPZk46b9xauqM4TuUx",
+      "trader": "HiNMw7QuRB4Svx7LeFNj3Bn9HysaJpQi7Lq8v8gB4xhT",
+      "name": "Maker 3",
+      "strategy": "maker",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "CcWHTxqR6LRhRqdKNQmtYwy7wEaPZk46b9xauqM4TuUx",
+      "trader": "B2ZNVarXuY7TMR6fSQS7D9axEJjeQZc4RPvCkhG9GEwg",
+      "name": "Maker 3",
+      "strategy": "maker",
+      "market": "TSLA"
+    },
+    {
+      "owner": "92AizniWmLTkCRsC2pxm6PbZN3S1Jdt3Jr6KGZwquqjP",
+      "trader": "BWjsABV1ABFoM44ybjdqWjrAWXKgwyNavCR8R6x4ZnD5",
+      "name": "Momentum 3",
+      "strategy": "momentum",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "92AizniWmLTkCRsC2pxm6PbZN3S1Jdt3Jr6KGZwquqjP",
+      "trader": "AmBpzTeZAPyE25jVrnuidHHDECyL7ESC9JfzoMwEFvhM",
+      "name": "Momentum 3",
+      "strategy": "momentum",
+      "market": "SPY"
+    },
+    {
+      "owner": "AbR7wACw2NuoubN969sXVn5e5baaCDSGDc4jjdUFtMZA",
+      "trader": "GrszpL6CyDtxteuHspo7pB7f5ndGHiHNRhuCMtywd8ha",
+      "name": "Scalper 3",
+      "strategy": "scalper",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "AbR7wACw2NuoubN969sXVn5e5baaCDSGDc4jjdUFtMZA",
+      "trader": "5hYncDaXJXRNQFTXEAkPqs2xp41aRoF3Jk361aZdBXha",
+      "name": "Scalper 3",
+      "strategy": "scalper",
+      "market": "GOLD"
+    },
+    {
+      "owner": "Dfn8n6XWX69zZdnX2XdAsuNrS4RX21fHPnWq2G54HDTB",
+      "trader": "2GLwRmUBTULfnpxY29RWcdNk1o9E4TyLyfsmvxGYBUwW",
+      "name": "Contrarian 3",
+      "strategy": "contrarian",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "Dfn8n6XWX69zZdnX2XdAsuNrS4RX21fHPnWq2G54HDTB",
+      "trader": "Gw9upVjXfu24edNn8gJ3XnsaBvCgntnj7pJfSEi4gbWv",
+      "name": "Contrarian 3",
+      "strategy": "contrarian",
+      "market": "EURUSD"
+    },
+    {
+      "owner": "DQQakYRWquhuUJ3d7xfUKuPdBVvwrCYUzZ7R9bmyMa2L",
+      "trader": "GnLMD5dHkzHbCQY4siJ3iLwmUhfBcohTqcXK7wf61APq",
+      "name": "Swing 3",
+      "strategy": "swing",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "DQQakYRWquhuUJ3d7xfUKuPdBVvwrCYUzZ7R9bmyMa2L",
+      "trader": "9nTfgvMs9Zs33bwuu93UFDHcoB1g7hqnXwQRTY95AYS6",
+      "name": "Swing 3",
+      "strategy": "swing",
+      "market": "BTC"
+    },
+    {
+      "owner": "6N33fXBq5KhGWR1qoriw5jXg6SZtANaMfc9D97nQGpbN",
+      "trader": "44jLf22SZnsnM2vZ7G2HHwZneS7QMK8XADDeHWFBiLGy",
+      "name": "Whale 1",
+      "strategy": "whale",
+      "market": "SOL-PERP"
+    },
+    {
+      "owner": "6N33fXBq5KhGWR1qoriw5jXg6SZtANaMfc9D97nQGpbN",
+      "trader": "36MxUPPpNn34g4YXda2gyzoMqebdV8FMyYreJRABumiq",
+      "name": "Whale 1",
+      "strategy": "whale",
+      "market": "ETH"
+    }
+  ]
+}

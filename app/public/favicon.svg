@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="4" fill="#161514"/>
+  <g id="shroud-mark" fill="#4ccce6" transform="translate(3 3) scale(1.0833333)">
+    <path opacity=".61" d="M0 10.75H24v2.5H0Z"/>
+    <path d="M8 3H20L16 20 5 21Z"/>
+  </g>
+</svg>

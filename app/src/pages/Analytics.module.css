@@ -1,0 +1,214 @@
+.page { display: grid; gap: 16px; }
+.page > :global(.rt-CalloutRoot) { margin: 0; }
+.page > p { margin: 0; }
+/* Board's head carries its own bottom margin; the grid gap spaces this page. */
+.page > div:first-child { margin-bottom: 4px; }
+
+.updated {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.updated time { color: var(--text); }
+.updated svg { margin-right: 5px; vertical-align: -2px; color: var(--amber-11, #ffca16); }
+.strong { color: var(--text); font-weight: 600; }
+.muted { color: var(--muted); font-weight: 450; }
+
+/* Hinted labels are buttons (keyboard and tap open the hint) styled as the text they label. */
+.hint {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent);
+  text-underline-offset: 3px;
+}
+.hint:focus-visible { outline: 2px solid var(--focus-8, var(--accent-8)); outline-offset: 2px; border-radius: 2px; }
+/* Touch: a taller hit area that stays within the label's own row padding. */
+@media (pointer: coarse) {
+  .hint { position: relative; }
+  .hint::after { content: ''; position: absolute; inset: -6px -4px; }
+}
+
+/* KPI row */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+.kpi { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 12px 14px 11px; background: var(--panel); }
+.kpi dt { color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.kpi dd { margin: 0; min-width: 0; }
+.kpiValue { font-size: 22px; line-height: 28px; font-weight: 620; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpiSub { color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi[data-tone='private'] .kpiValue { color: var(--private); }
+.kpi[data-tone='private'] { background: color-mix(in srgb, var(--private) 3.5%, var(--panel)); }
+
+/* Panels */
+.split { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: 16px; align-items: stretch; }
+.panel { min-width: 0; padding: 12px 14px 14px; border: 1px solid var(--rule); background: var(--panel); }
+.panelHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.panelHead :is(h2, h3), .sectionHead h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 610;
+  letter-spacing: -.01em;
+}
+.panelHead h3 { font-size: 13px; }
+.panelHead svg, .sectionHead svg { color: var(--muted); flex: none; }
+.legend, .legendText { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 1px; }
+.legend i + i, .legend i:not(:first-child) { margin-left: 8px; }
+.legend i[data-series='volume'], .bar[data-series='volume'] { background: #c9c4b8; }
+.legend i[data-series='fees'], .bar[data-series='fees'] { background: var(--amber-9, #ffc53d); }
+.bar[data-series='hidden'] { background: var(--private); }
+
+/* Bar charts drawn as tables: column headers are days, bars sit in the cells. */
+.chart { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 16px; }
+.chart th, .chart td { padding: 0 3px; text-align: center; font-weight: 400; }
+.chart thead th { padding-bottom: 6px; color: var(--muted); vertical-align: bottom; }
+.chart thead th[data-today] { color: var(--text); }
+.chart thead td, .chart tbody th { width: 76px; }
+.chart tbody th { padding: 0 8px 0 0; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: bottom; }
+.dow, .date { display: block; white-space: nowrap; }
+.dow { font-weight: 560; }
+.date { font-size: 11px; color: var(--muted); }
+.barsRow td { vertical-align: bottom; }
+.barsRow th { padding-bottom: 2px; }
+.value { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.barsRow td[data-today] .value { color: var(--text); }
+.track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 112px;
+  border-bottom: 1px solid var(--rule-strong, var(--rule));
+}
+.small .track { height: 44px; }
+.small td, .small th { padding-top: 10px; }
+.bar { display: block; width: min(100%, 34px); min-height: 0; border-radius: 2px 2px 0 0; opacity: .78; }
+.barsRow td[data-today] .bar { opacity: 1; }
+.textRow th, .textRow td { height: 24px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.textRow td { color: var(--text); }
+.textRow td[data-zero] { color: var(--muted); }
+.textRow:first-of-type th, .textRow:first-of-type td { padding-top: 0; }
+.barsRow + .textRow th, .barsRow + .textRow td { height: 30px; padding-top: 6px; }
+.abbr { display: none; text-decoration: none; }
+.chartEmpty { display: grid; place-items: center; min-height: 180px; margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Summary list */
+.rows { display: grid; margin: 0; }
+.rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13px; line-height: 18px; }
+.rows > div:first-child { border-top: 0; padding-top: 0; }
+.rows dt { color: var(--muted); }
+.rows dd { margin: 0; font-weight: 560; white-space: nowrap; }
+.rows dd[data-tone='private'] { color: var(--private); }
+/* The 24h / on-chain-now group under the 7-day totals. */
+.subHead { margin: 14px 0 6px; padding-top: 10px; border-top: 1px solid var(--rule-strong, var(--rule)); }
+
+/* Sections */
+.section { display: grid; gap: 10px; min-width: 0; margin-top: 8px; }
+.sectionHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+
+/* Markets table */
+.tableScroll { border: 1px solid var(--rule); border-top: 0; }
+.markets { border-top: 1px solid var(--rule); }
+.markets :global(.rt-TableRootTable) { min-width: 860px; }
+.markets :global(.rt-TableRowHeaderCell) { padding: 0 12px; border-bottom: 1px solid var(--rule); box-shadow: none; font-weight: 400; }
+.markets :global(.rt-TableBody) tr:last-child > * { border-bottom: 0; }
+.markets tr[data-unlisted] { color: var(--muted); }
+.market { display: inline-flex; align-items: baseline; gap: 8px; }
+.market strong { font-weight: 580; }
+.kind { color: var(--muted); font-size: 11px; }
+.share { display: inline-flex; align-items: center; gap: 8px; }
+.shareBar { display: inline-block; width: 44px; height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
+.shareBar > span { display: block; height: 100%; background: #c9c4b8; opacity: .7; }
+.totals :is(th, td) {
+  height: 30px;
+  border-top: 1px solid var(--rule-strong, var(--rule));
+  background: var(--panel);
+  font-weight: 580;
+}
+.totals :global(.rt-TableRowHeaderCell) { color: var(--muted); font-weight: 520; }
+
+/* Hidden venue */
+.hidden { padding-top: 16px; border-top: 1px solid var(--rule); }
+.hidden .sectionHead h2 svg { color: var(--private); }
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--private) 28%, var(--rule));
+  background: color-mix(in srgb, var(--private) 5%, var(--panel));
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+}
+.privacy svg { flex: none; margin-top: 2px; color: var(--private); }
+.hiddenGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.hiddenStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+.hiddenStats > div { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 10px 12px; background: var(--panel); }
+.hiddenStats dt { color: var(--muted); font-size: 12px; line-height: 16px; }
+.hiddenStats dd { margin: 0; font-size: 17px; line-height: 22px; font-weight: 610; letter-spacing: -.02em; white-space: nowrap; }
+.hiddenStats > div:first-child dd { color: var(--private); }
+.hiddenStats dd.cellSub { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; }
+.hiddenChart .track { height: 88px; }
+
+@media (width < 1200px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hiddenGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width < 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width < 600px) {
+  .page { gap: 12px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { padding: 10px 11px 9px; }
+  .kpiValue { font-size: 19px; line-height: 24px; }
+  .panel { padding: 10px 10px 12px; }
+  .legend { gap: 4px; }
+  .chart th, .chart td { padding-inline: 1px; }
+  .chart thead td, .chart tbody th { width: 48px; }
+  .chart tbody th { padding-right: 4px; font-size: 11px; white-space: normal; line-height: 13px; }
+  .dow { font-size: 11px; }
+  .date { display: none; }
+  .value { font-size: 10px; letter-spacing: -.02em; }
+  .track { height: 92px; }
+  .small .track { height: 36px; }
+  .hiddenStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hiddenChart .track { height: 72px; }
+  .markets :global(.rt-TableRootTable) { min-width: 760px; }
+  .markets :global(.rt-TableCell), .markets :global(.rt-TableRowHeaderCell) { padding-inline: 8px; }
+  .markets :global(.rt-TableRowHeaderCell) { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+  .markets :global(.rt-TableColumnHeaderCell):first-child { position: sticky; left: 0; z-index: 2; }
+  .shareBar { display: none; }
+  .kind { display: none; }
+  .full { display: none; }
+  .abbr { display: inline; }
+}
+/* No links in these rows: keep them dense on touch screens too (Board raises cells to 44px for tap targets). */
+.markets :global(.rt-TableCell), .markets :global(.rt-TableRowHeaderCell) { height: 30px; }

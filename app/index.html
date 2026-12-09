@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0e0f11" />
+    <script>
+      // Pick the theme before first paint so the page never flashes the wrong one.
+      try {
+        var t = localStorage.getItem('shroud:theme')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+        document.documentElement.style.colorScheme = t
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f1f0eb' : '#0e0f11')
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" as="font" href="/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+    <meta name="description" content="Trade perpetuals on Solana devnet with private stop-losses. Test funds only." />
+    <meta property="og:title" content="Shroud | Private stop-losses" />
+    <meta property="og:description" content="Private stop-losses for perpetuals on Solana. Live on devnet with test funds." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shroud — Private stop-losses for perpetuals on Solana" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-image.png" />
+    <title>Shroud | Perpetuals</title>
+    <style>
+      /* The loader: shown by this file before the app's code arrives, and by Root while a screen's code loads.
+         Just the mark: the veil draws down over the stop line, holds, and clears. Hidden for the first 250 ms so fast loads show nothing. */
+      .shroud-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0e0f11; color: #ecebe7; }
+      :root[data-theme='light'] .shroud-loader { background: #f1f0eb; color: #1d1d1b; }
+      .shroud-loader svg { width: 36px; height: 36px; animation: ld-in .4s .25s ease-out both; }
+      .shroud-loader .ld-rule { opacity: .61; }
+      .shroud-loader .ld-veil { animation: ld-veil 1.9s cubic-bezier(.7, 0, .3, 1) infinite; }
+      @keyframes ld-in { from { opacity: 0; } }
+      @keyframes ld-veil { 0% { clip-path: inset(0 0 100% 0); } 45%, 70% { clip-path: inset(0); } 100% { clip-path: inset(100% 0 0 0); } }
+      @media (prefers-reduced-motion: reduce) { .shroud-loader .ld-veil { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="shroud-loader" role="status" aria-label="Loading Shroud"><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="ld-rule" fill="currentColor" d="M0 10.75H24v2.5H0Z"/><path class="ld-veil" fill="currentColor" d="M8 3H20L16 20 5 21Z"/></svg></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

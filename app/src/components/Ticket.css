@@ -1,0 +1,272 @@
+.ticket {
+  --ticket-pad: 16px;
+  grid-area: ticket;
+  min-width: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--rule);
+}
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ticket .ticket-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--bar-height, 38px);
+  padding-inline: var(--ticket-pad);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  gap: 8px;
+}
+.ticket .shortcut-trigger { margin-left: auto; }
+.trade-side small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reduce-only { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+.shortcut-sheet dl { margin-top: 12px; }
+.shortcut-sheet kbd { font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--rule); border-radius: 3px; }
+.trade-popover {
+  display: grid; gap: 9px; width: min(300px, calc(100vw - 20px));
+  max-height: var(--radix-popover-content-available-height); overflow: auto;
+  background: var(--panel); border: 1px solid var(--rule-strong);
+}
+.trade-popover .presets { display: flex; gap: 4px; flex-wrap: wrap; }
+.ticket .presets[data-breakeven] { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(74px, 1.65fr); }
+.breakeven .rt-Button, .preset-tip .rt-Button { width: 100%; }
+.new-market-panel .fund-market-action { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.trade-popover .decimal-field input { font-variant-numeric: tabular-nums; }
+.trade-popover .field-unit { font-size: 12px; color: var(--muted); }
+.ticket-content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px var(--ticket-pad) 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+/* Scroll cues (scrollEdges.ts marks the edges): while content is scrolled out of view, the pinned heading or footer casts
+   a shade over it and its rule brightens. */
+.ticket .ticket-heading, .ticket .submit-wrap { position: relative; z-index: 1; transition: box-shadow 120ms ease-out, border-color 120ms ease-out; }
+.ticket :is(.ticket-content, .onboarding-content)[data-more-below] + .submit-wrap {
+  border-top-color: var(--rule-strong);
+  box-shadow: 0 -14px 16px -10px var(--shroud-scroll-shade);
+}
+.ticket:is(:has(> .onboarding-content[data-more-above]), :has(> .ticket-form > .ticket-content[data-more-above]), :has(> .ticket-form > .hidden-form > .ticket-content[data-more-above])) .ticket-heading {
+  border-bottom-color: var(--rule-strong);
+  box-shadow: 0 14px 16px -10px var(--shroud-scroll-shade);
+}
+@media (prefers-reduced-motion: reduce) { .ticket .ticket-heading, .ticket .submit-wrap { transition: none; } }
+/* Setup panels (no order form yet) scroll as one column under the heading. */
+.ticket:has(> .onboarding-content) { display: flex; flex-direction: column; min-height: 0; }
+.onboarding-content { display: grid; flex: 1; align-content: start; gap: 16px; min-height: 0; padding: 16px var(--ticket-pad); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.onboarding-steps { display: grid; gap: 10px; }
+.onboarding-steps ol { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 8px; }
+.onboarding-steps li {
+  display: grid; grid-template-columns: 25px minmax(0, 1fr); align-items: start; gap: 10px;
+  padding: 10px; border: 1px solid var(--rule); border-radius: var(--radius);
+  font-size: 13px; line-height: 1.45;
+}
+.onboarding-steps li[aria-current='step'] { background: var(--raised); border-color: var(--cyan-a7); }
+.onboarding-steps li strong, .onboarding-steps li .muted { display: block; }
+.onboarding-step-icon { display: grid; place-items: center; height: 24px; color: var(--muted); border-radius: 50%; background: var(--ground); font-variant-numeric: tabular-nums; }
+.onboarding-steps li[data-done] .onboarding-step-icon { color: var(--long); }
+.onboarding-steps li[aria-current='step'] .onboarding-step-icon { color: var(--private); }
+.onboarding-spin { animation: onboarding-spin 1s linear infinite; }
+@keyframes onboarding-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .onboarding-spin { animation: none; } }
+.onboarding-retry { display: grid; gap: 8px; }
+.onboarding-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.onboarding-error { color: var(--short); }
+.rt-DialogContent.onboarding-sheet {
+  position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none;
+  max-height: calc(100dvh - 16px); overflow-y: auto;
+  border: 1px solid var(--rule-strong); border-radius: 14px 14px 0 0;
+  background: var(--panel); padding: 18px 16px max(18px, env(safe-area-inset-bottom));
+}
+.onboarding-sheet-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.onboarding-sheet-header [tabindex='-1']:focus { outline: none; }
+.onboarding-sheet .onboarding-steps { margin-top: 14px; }
+.suggested-trade { color: var(--private); border-left: 2px solid currentColor; padding-inline: 8px 2px; }
+.submit-wrap > .suggested-submit:enabled { outline: 2px solid var(--long); outline-offset: 2px; }
+
+.ticket .rt-SegmentedControlRoot {
+  --segmented-control-border-radius: var(--radius, 4px);
+  --segmented-control-indicator-background-color: var(--raised);
+  min-width: 0;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+.ticket .rt-SegmentedControlIndicator::before {
+  inset: 2px;
+  box-shadow: none;
+}
+.ticket .rt-SegmentedControlItem[data-state='on'] { color: var(--text); }
+.ticket .trade-side { height: 34px; }
+.trade-side :is(.rt-SegmentedControlItemLabelActive, .rt-SegmentedControlItemLabelInactive) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.ticket .trade-side[data-side='Long'] { --segmented-control-indicator-background-color: color-mix(in srgb, var(--long) 20%, var(--ground)); }
+.ticket .trade-side[data-side='Short'] { --segmented-control-indicator-background-color: color-mix(in srgb, var(--short) 20%, var(--ground)); }
+.trade-side[data-side='Long'] .rt-SegmentedControlItem[data-state='on'] { color: var(--long); }
+.trade-side[data-side='Short'] .rt-SegmentedControlItem[data-state='on'] { color: var(--short); }
+
+.size-field { display: grid; gap: 5px; }
+.size-value { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+:is(.ticket, .alerts-popover) .decimal-field {
+  --text-field-height: 36px;
+  --text-field-border-width: 0px;
+  /* The field border shows focus; the inner focus ring would draw a seam at the unit slot. */
+  --text-field-focus-color: transparent;
+  min-width: 0;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius, 4px);
+  box-shadow: none;
+}
+:is(.ticket, .alerts-popover) .decimal-field:focus-within { border-color: var(--muted); outline: 1px solid var(--muted); outline-offset: 0; }
+:is(.ticket, .alerts-popover) .decimal-field:has([aria-invalid='true']) { border-color: var(--tomato-9); }
+:is(.ticket, .alerts-popover) .decimal-field input {
+  min-width: 0;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+/* Beats theme.css's global focus ring (its :is() counts as (0,2,0)): the field's border shows focus instead. */
+.radix-themes :is(.ticket, .alerts-popover) .decimal-field input:focus-visible { outline: none; }
+:is(.ticket, .alerts-popover) .field-unit, :is(.ticket, .alerts-popover) .rt-TextFieldSlot.label { white-space: nowrap; }
+:is(.ticket, .alerts-popover) .field-unit { gap: 0; padding-inline: 8px 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.ticket .size-field .decimal-field { --text-field-height: 40px; }
+.ticket .size-field input { font-size: 19px; }
+:is(.ticket, .alerts-popover) .rt-TextFieldSlot[data-side='left'] { padding-left: 10px; }
+
+.leverage { display: grid; }
+.leverage output, .ticket-number { text-align: right; font-size: 14px; font-weight: 550; }
+.leverage .rt-SliderRoot { --slider-track-size: 3px; --slider-thumb-size: 9px; height: 18px; margin-inline: 4px; }
+.leverage .rt-SliderTrack { background: var(--rule); box-shadow: none; }
+.leverage .rt-SliderRange { background: var(--muted); box-shadow: none; }
+.leverage .rt-SliderThumb::after { border-radius: 50%; background: var(--text); box-shadow: none; }
+.leverage .rt-SliderThumb[data-disabled]::after { background: var(--muted); }
+
+.ticket-metrics { border-top: 1px solid var(--rule); padding-top: 7px; }
+/* The order summary sits in the pinned footer, right above the submit button, so it stays in view while editing: four
+   figures in two compact rows (label over value), left column left-aligned and right column right-aligned. */
+.submit-wrap .order-summary {
+  display: grid; grid-template-columns: minmax(0, auto) minmax(0, auto); justify-content: space-between; gap: 5px 12px;
+  padding-top: 6px;
+}
+.submit-wrap .order-summary > div { display: grid; grid-template-columns: none; align-content: start; gap: 0; min-height: 0; }
+.submit-wrap .order-summary > div:nth-child(even) { justify-items: end; }
+.submit-wrap .order-summary dt { min-height: 18px; font-size: 11px; gap: 3px; white-space: nowrap; }
+.submit-wrap .order-summary dd { font-size: 13px; line-height: 17px; text-align: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.submit-wrap .order-summary > div:nth-child(odd) dd { text-align: left; }
+.order-summary .help-button { margin-block: -4px; }
+.spread-row .label { font-size: 12px; }
+.spread-value { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.submit-reason { text-align: center; }
+.ticket-metrics > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.ticket-metrics dt { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+.ticket-metrics dd { font-size: 14px; font-weight: 550; text-align: right; }
+.ticket .rt-IconButton { color: var(--muted); }
+
+/* Exits (private stop here, take-profit / stop-loss in hidden mode) share one boxed section style. */
+.ticket-exits, .dark-triggers {
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius, 4px);
+}
+.ticket-exits[data-active], .dark-triggers[data-open] { border-color: var(--rule-strong); }
+.private-ticket h3 { color: var(--text); font-size: 13px; letter-spacing: -.01em; font-weight: 600; }
+.ticket-options { display: grid; gap: 6px; }
+.ticket-options .label { font-size: 12px; }
+.private-ticket h3 label { cursor: pointer; }
+.private-ticket .rt-SwitchRoot { --switch-height: 16px; --switch-thumb-inset: 3px; }
+.private-ticket .rt-SwitchRoot::before { background: var(--raised); border: 1px solid var(--rule); box-shadow: none; }
+.private-ticket .rt-SwitchRoot[data-state='checked']::before { background: var(--private); border-color: transparent; }
+.private-ticket .rt-SwitchThumb { background: var(--muted); box-shadow: none; }
+.private-ticket .rt-SwitchThumb[data-state='checked'] { background: var(--ground); }
+.ticket .stop-type { height: 28px; }
+.ticket .presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.presets .rt-Button {
+  height: 24px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+.presets .rt-Button[aria-pressed='true']:enabled { color: var(--private); background: var(--cyan-a2); border-color: var(--cyan-a6); }
+.presets .rt-Button:hover:enabled { background: var(--raised); color: var(--text); }
+.presets .rt-Button:disabled { opacity: .68; }
+/* Private stop legs: a take-profit row and a stop-loss row, each a price, presets and its outcome. */
+.stop-leg { display: grid; gap: 4px; }
+.stop-leg + .stop-leg { padding-top: 6px; border-top: 1px solid var(--rule); }
+.stop-leg-outcome { min-height: 20px; font-variant-numeric: tabular-nums; }
+.stop-leg-outcome .rt-Button { height: 20px; padding: 0 4px; }
+.stop-leg-unreadable { padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.stop-estimates { display: grid; gap: 2px; }
+.stop-estimates > div { min-height: 24px; align-items: center; }
+.ticket .rt-SelectTrigger {
+  --select-trigger-height: 25px;
+  padding-inline: 7px;
+  border: 1px solid var(--rule);
+  background: var(--ground);
+  box-shadow: none;
+  font-size: 13px;
+}
+.submit-wrap {
+  display: grid;
+  flex: none;
+  gap: 8px;
+  padding: 12px var(--ticket-pad) 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+}
+.submit-wrap > .rt-Button { height: 38px; font-weight: 650; }
+.submit-wrap > .rt-Button:disabled { color: var(--muted); }
+@media (min-width: 820px) {
+  .ticket { container: order-ticket / size; }
+}
+@container order-ticket (max-height: 765px) {
+  .ticket-content { gap: 7px; padding-block: 10px 14px; }
+  .private-ticket { gap: 6px; }
+}
+@container order-ticket (max-height: 630px) {
+  .ticket-content { gap: 6px; padding-block: 8px 14px; }
+  .ticket .size-field .decimal-field { --text-field-height: 36px; }
+  .ticket-metrics { padding-top: 5px; }
+  .ticket-metrics > div { min-height: 22px; }
+  .private-ticket { gap: 6px; padding-block: 6px; }
+  .submit-wrap { gap: 6px; padding-block: 8px 12px; }
+}
+@container order-ticket (max-height: 565px) {
+  .ticket-content { gap: 5px; padding-block: 6px; }
+  .ticket-metrics > div { min-height: 20px; }
+  .private-ticket { gap: 4px; }
+  .submit-wrap { padding-block: 6px 10px; }
+  .submit-wrap > .rt-Button { height: 34px; }
+}
+@media (width < 820px) {
+  .ticket { order: 2; border-left: 0; border-top: 1px solid var(--rule); }
+  .ticket-form { height: auto; }
+  .ticket-content { flex: auto; overflow: visible; }
+}
+.one-click { display: grid; gap: 4px; }
+.one-click-status { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+.one-click-status svg { color: var(--amber-10); }

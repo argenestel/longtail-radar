@@ -1,0 +1,52 @@
+# Devnet operator in an isolated container, published by a Tailscale sidecar (Funnel on :443).
+# Run through up.sh, which sets SHROUD_HOME (keys, data, operator.env, Tailscale state; never in the repo).
+name: shroud
+services:
+  operator:
+    build: { context: ../../dist, dockerfile: ../deploy/docker/Dockerfile }
+    image: shroud-operator:local
+    container_name: shroud-operator
+    env_file: ${SHROUD_HOME}/operator.env
+    environment:
+      KEYS_DIR: /keys
+      DATA_DIR: /data
+      ADMIN_KEYPAIR: /keys/funder.json
+      PORT: "8788"
+    volumes:
+      - ${SHROUD_HOME}/keys:/keys:ro
+      - ${SHROUD_HOME}/data:/data
+    user: "${SHROUD_UID:-1000}:${SHROUD_GID:-1000}"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    pids_limit: 256
+    ports: ["127.0.0.1:8790:8788"]
+    restart: unless-stopped
+    networks: [shroud]
+  tailscale:
+    image: tailscale/tailscale:stable
+    container_name: shroud-tailscale
+    hostname: shroud-api
+    environment:
+      TS_HOSTNAME: shroud-api
+      TS_USERSPACE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      # Reuse the saved login on restarts instead of re-running `tailscale up`.
+      TS_AUTH_ONCE: "true"
+    volumes:
+      - ${SHROUD_HOME}/tailscale:/var/lib/tailscale
+      - ./serve.json:/config/serve.json:ro
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    restart: unless-stopped
+    networks: [shroud]
+networks:
+  # A fixed subnet away from 172.20.0.0/16, which Arcium's localnet (arcium test) hard-wires.
+  shroud:
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24

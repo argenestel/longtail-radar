@@ -1,0 +1,87 @@
+.root {
+  --chart-grid: var(--shroud-chart-grid);
+  --chart-grid-vertical: var(--shroud-chart-grid-v);
+  --chart-reference: var(--shroud-chart-ref);
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ground);
+}
+
+.chartBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: var(--bar-height, 38px);
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.tools {
+  --segmented-control-transition-duration: 0ms;
+  grid-auto-columns: max-content;
+  gap: 2px;
+  height: 24px;
+  background: none;
+  color: var(--muted);
+}
+
+.tools :global(.rt-SegmentedControlIndicator),
+.tools :global(.rt-SegmentedControlItemSeparator) { display: none; }
+
+.tools :global(.rt-SegmentedControlItem) {
+  min-width: 32px;
+  border-radius: var(--radius, 4px);
+  cursor: pointer;
+}
+
+.tools :global(.rt-SegmentedControlItemLabel) { padding-inline: 7px; font-size: 12px; }
+.tools :global(.rt-SegmentedControlItemLabel) > span { display: inline-flex; align-items: center; gap: 4px; }
+.tools svg { width: 14px; height: 14px; stroke-width: 1.6; }
+.tools [data-state='on'] { color: var(--text); background: var(--raised); }
+.tools :global(.rt-SegmentedControlItem:focus-visible) { outline-offset: -1px; }
+.divider { height: 15px; width: 1px; background: var(--rule); flex: none; }
+.stopToggle { flex: none; min-width: 26px; }
+.status { margin-inline-start: auto; }
+
+.legend {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 5px 12px;
+  min-height: 28px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.legend > span::before { content: ''; width: 11px; height: 2px; background: var(--text); flex: none; }
+.legend .entryKey::before { background: var(--muted); }
+.legend .liquidationKey::before { background: var(--liquidation); }
+.legend .publicKey::before { background: var(--short); }
+.legend .privateKey::before { background: var(--private); }
+.legend .volumeKey::before { content: none; }
+.legend .volumeKey svg { color: var(--long); }
+.legend .volumeKey svg path:nth-of-type(2) { stroke: var(--short); }
+.legend .referenceKey::before { height: 4px; background: var(--chart-reference); }
+.legend .attribution { margin-inline-start: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+@media (width < 820px) {
+  .chartBar { gap: 6px; min-height: 46px; padding-inline: 8px; }
+  .typeLabel { display: none; }
+}
+@media (width < 370px) {
+  .chartBar { gap: 5px; }
+  .typeLabel { display: none; }
+}

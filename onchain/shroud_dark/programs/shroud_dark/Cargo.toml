@@ -1,0 +1,31 @@
+[package]
+name = "shroud_dark"
+version = "0.1.0"
+description = "Shroud Dark: perps with hidden positions"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "shroud_dark"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "arcium-anchor/idl-build", "paper-perps/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "1.0.2", features = ["allow-missing-optionals", "init-if-needed"] }
+anchor-spl = { version = "=1.0.2", default-features = false, features = ["token"] }
+arcium-client = { default-features = false, version = "=0.16.0" }
+arcium-macros = "=0.16.0"
+arcium-anchor = "=0.16.0"
+paper-perps = { path = "../../../paper-perps/programs/paper-perps", features = ["cpi"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
