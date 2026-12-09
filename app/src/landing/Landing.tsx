@@ -220,7 +220,7 @@ export default function Landing() {
           <a className="sl-brand" href="/" aria-label="Shroud home"><Logo label={null} size={21} /></a>
           <nav aria-label="Footer navigation">
             <a href="#trade">Trade</a><a href="#leaderboard">Leaderboard</a><a href="#proofs">Proofs</a>
-            <a href="https://github.com/argenestel/ghostline">GitHub <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="https://github.com/argenestel/shroud">GitHub <ArrowUpRight size={12} aria-hidden="true" /></a>
           </nav>
           {isDevnet && <details className="sl-analytics"><summary>{ANALYTICS_NOTICE}</summary><p>{ANALYTICS_DETAIL}</p></details>}
         </div>

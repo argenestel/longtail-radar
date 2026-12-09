@@ -208,7 +208,7 @@ try {
   await cap('')
   mark('outro')
   await card(`<div class="k">Shroud</div><h1>Trade on-chain.<br>Keep your position to yourself.</h1>
-    <p>Try it now: <b>shroud.quest</b><br>Code: <b>github.com/argenestel/ghostline</b></p>`, 7000, 'night/final-wide')
+    <p>Try it now: <b>shroud.quest</b><br>Code: <b>github.com/argenestel/shroud</b></p>`, 7000, 'night/final-wide')
   mark('end')
   // After the outro (cut from the video): turn one-click off so the key's unspent SOL returns to the test wallet.
   await page.goto(`${BASE}/?market=SOL#hidden`, { waitUntil: 'domcontentloaded' })

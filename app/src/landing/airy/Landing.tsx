@@ -336,7 +336,7 @@ function Roadmap() {
         ))}
       </ol>
       <p className="ay-roadmap-more ay-reveal">
-        <a href="https://github.com/argenestel/ghostline/blob/main/docs/PHOENIX.md">Read the plan and its open problems <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a href="https://github.com/argenestel/shroud/blob/main/docs/PHOENIX.md">Read the plan and its open problems <ArrowUpRight size={14} aria-hidden="true" /></a>
       </p>
     </section>
   )
@@ -385,7 +385,7 @@ export default function Landing() {
         <a className="ay-brand" href="/" aria-label="Shroud home"><Logo label={null} size={20} /></a>
         <nav aria-label="Footer navigation">
           <a href="#trade">Trade</a><a href="#leaderboard">Leaderboard</a><a href="#proofs">Proofs</a>
-          <a href="https://github.com/argenestel/ghostline">GitHub <ArrowUpRight size={12} aria-hidden="true" /></a>
+          <a href="https://github.com/argenestel/shroud">GitHub <ArrowUpRight size={12} aria-hidden="true" /></a>
         </nav>
         {isDevnet && <details className="ay-analytics"><summary>{ANALYTICS_NOTICE}</summary><p>{ANALYTICS_DETAIL}</p></details>}
       </footer>

@@ -69,6 +69,6 @@ Solana + Anchor programs, **Arcium** MPC (encrypted computation), React app, Typ
 Security audit → mainnet on Phoenix with live prices → private limit orders → more markets.
 
 ## Links
-- GitHub: https://github.com/argenestel/ghostline
+- GitHub: https://github.com/argenestel/shroud
 - Demo: https://shroud.quest
 - Pitch video: (upload `shroud-demo.mp4`, paste URL)
